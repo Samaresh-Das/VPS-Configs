@@ -29,7 +29,7 @@ fi
 {
     echo "To: $TO_ADDR"
     echo "From: VPS Alerts <$FROM_ADDR>"
-    echo "Subject: [VPS $(hostname)] $SUBJECT"
+    echo "Subject: [MyVPS-OVH] $SUBJECT"
     echo "Content-Type: text/plain; charset=UTF-8"
     echo ""
     printf "%s\n" "$BODY"
