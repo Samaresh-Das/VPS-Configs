@@ -1,0 +1,11 @@
+[Unit]
+Description=Send email alert on VPS boot/reboot
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/home/samar/VPS-Configs/alerts/boot-alert.sh
+
+[Install]
+WantedBy=multi-user.target

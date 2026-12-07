@@ -1,0 +1,14 @@
+[Unit]
+Description=Beszel Hub
+After=network.target
+
+[Service]
+Type=simple
+User=samar
+WorkingDirectory=/home/samar/beszel
+ExecStart=/home/samar/beszel/bin/beszel serve --http 127.0.0.1:8090 --dir /home/samar/beszel/data
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

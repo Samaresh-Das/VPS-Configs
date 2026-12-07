@@ -1,0 +1,16 @@
+[Unit]
+Description=Beszel Agent
+After=network.target
+
+[Service]
+Type=simple
+User=samar
+WorkingDirectory=/home/samar/beszel
+Environment="LISTEN=127.0.0.1:45876"
+Environment="KEY=PASTE_BESZEL_PUBLIC_KEY_HERE"
+ExecStart=/home/samar/beszel/bin/beszel-agent
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
