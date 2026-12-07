@@ -15,14 +15,20 @@ if grep -q "YOUR_GMAIL@gmail.com\|YOUR_16_CHAR_APP_PASSWORD" "$CONFIG" 2>/dev/nu
     exit 0
 fi
 
-TO_ADDR=$(awk '/^from[[:space:]]+/ {print $2; exit}' "$CONFIG")
-if [ -z "$TO_ADDR" ]; then
+FROM_ADDR=$(awk '/^from[[:space:]]+/ {print $2; exit}' "$CONFIG")
+if [ -z "$FROM_ADDR" ]; then
     exit 0
+fi
+
+TO_ADDR="$FROM_ADDR"
+if [ -f /etc/vps-alert-recipient ]; then
+    CUSTOM_TO=$(tr -d '[:space:]' < /etc/vps-alert-recipient)
+    [ -n "$CUSTOM_TO" ] && TO_ADDR="$CUSTOM_TO"
 fi
 
 {
     echo "To: $TO_ADDR"
-    echo "From: VPS Alerts <$TO_ADDR>"
+    echo "From: VPS Alerts <$FROM_ADDR>"
     echo "Subject: [VPS $(hostname)] $SUBJECT"
     echo "Content-Type: text/plain; charset=UTF-8"
     echo ""
