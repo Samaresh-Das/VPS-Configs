@@ -1,4 +1,5 @@
 VPS_Handoff_to_Antigravity.md
+VPS_Monitoring_and_Alerts_Guide.md
 *.secret
 *.env
 msmtprc
