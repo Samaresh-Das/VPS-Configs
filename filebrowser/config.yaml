@@ -2,6 +2,6 @@ server:
   cacheDir: "/home/filebrowser/data/cache"
   sources:
     - path: "/srv"
-      name: "MyVPS-OVH (/home/samar)"
+      name: "MyVPS-OVH"
       config:
         defaultEnabled: true
