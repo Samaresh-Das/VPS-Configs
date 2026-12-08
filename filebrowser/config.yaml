@@ -1,6 +1,5 @@
 server:
   port: 80
-  database: "/home/filebrowser/data/database.db"
   sources:
     - path: "/srv"
       name: "MyVPS-OVH (/home/samar)"
