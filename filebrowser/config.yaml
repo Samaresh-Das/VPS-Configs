@@ -5,3 +5,7 @@ server:
       name: "MyVPS-OVH"
       config:
         defaultEnabled: true
+    - path: "/srv-root"
+      name: "VPS-Root"
+      config:
+        defaultEnabled: true
