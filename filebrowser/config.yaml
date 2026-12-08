@@ -4,6 +4,3 @@ server:
       name: "MyVPS-OVH (/home/samar)"
       config:
         defaultEnabled: true
-
-userDefaults:
-  darkMode: true
